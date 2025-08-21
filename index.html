@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inspirational Notifications</title>
+</head>
+<body>
+<h2>Inspirational Notifications</h2>
+<p>Click the button below to start receiving inspirational quotes every 30 minutes.</p>
+
+<button id="startButton">Start Inspirational Notifications</button>
+
+<script>
+const inspirations = [
+  "You are the operant power; your world mirrors your persistent assumptions. (Neville Goddard)",
+  "Reality is but a reflection of your vibration—your beliefs shape your experience. (Bashar)",
+  "The universe is a mental construct. Change your thoughts to change your world. (Paramhansa Yogananda)",
+  "What you focus on determines what appears in your life. (Brian Withers)",
+  "You are the creator of your reality; let your emotions guide you to your truth. (Abraham Hicks)",
+  "Your brain does not know the difference between reality and imagination; feel your future now. (Joe Dispenza)",
+  "Beliefs are the foundation of your experiences; transform them to transform your life.",
+  "As within, so without. Your outer world reflects your inner state."
+];
+
+function showInspiration() {
+  const message = inspirations[Math.floor(Math.random() * inspirations.length)];
+  if (Notification.permission === "granted") {
+    new Notification("Inspirational Quote", { body: message });
+  } else {
+    alert("Notifications permission not granted.");
+  }
+}
+
+document.getElementById('startButton').onclick = function() {
+  if (!("Notification" in window)) {
+    alert("This browser does not support desktop notifications.");
+    return;
+  }
+
+  if (Notification.permission === "default") {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        startInspirations();
+      } else {
+        alert("Notification permission denied. Cannot start inspirations.");
+      }
+    });
+  } else if (Notification.permission === "granted") {
+    startInspirations();
+  } else {
+    alert("Notification permission denied. Cannot start inspirations.");
+  }
+  this.disabled = true;
+};
+
+function startInspirations() {
+  showInspiration(); // Show first quote immediately
+  setInterval(showInspiration, 1800000); // Then every 30 minutes
+}
+</script>
+
+</body>
+</html>
